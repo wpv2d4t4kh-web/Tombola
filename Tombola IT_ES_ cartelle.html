@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tombola IT/ES: cartelle</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=DM+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e4eddf;--paper:#fbfaf4;--ink:#17261e;--muted:#5d6e63;--red:#d03a3a;--green:#1f6b4a;--line:#c9d7c4;--on:#1f6b4a;--onink:#fff;
+ box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12241b;--paper:#1c3126;--ink:#eef3e8;--muted:#9bb0a2;--red:#ef6a63;--green:#5cc08c;--line:#2f4a3b;--on:#5cc08c;--onink:#0f1f17;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#12241b;--paper:#1c3126;--ink:#eef3e8;--muted:#9bb0a2;--red:#ef6a63;--green:#5cc08c;--line:#2f4a3b;--on:#5cc08c;--onink:#0f1f17;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.45 "DM Sans",system-ui,sans-serif}
+main{max-width:900px;margin:0 auto;padding:18px 12px 40px}
+h1{font:900 clamp(34px,9vw,46px)/1 Fraunces,Georgia,serif;letter-spacing:-.02em;margin:0}
+h1 span{color:var(--red)}
+.sub{color:var(--muted);margin:6px 0 16px}
+.pick{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 16px;font-weight:600}
+.pick button{width:42px;height:42px;border-radius:50%;border:2px solid var(--ink);background:transparent;color:var(--ink);font:700 22px/1 "DM Sans",system-ui,sans-serif;cursor:pointer}
+.pick button:disabled{opacity:.4;cursor:default}
+.pick button.np{width:auto;padding:0 18px;border-radius:999px;background:var(--red);border-color:var(--red);color:#fff;font:600 15px "DM Sans",system-ui,sans-serif}
+.pick input{width:64px;height:42px;text-align:center;border:2px solid var(--ink);border-radius:10px;background:var(--paper);color:var(--ink);font:700 18px "DM Sans",system-ui,sans-serif}
+.pick button:focus-visible,.pick input:focus-visible{outline:3px solid #f2b632;outline-offset:2px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px}
+.card{background:var(--paper);border:3px solid var(--red);border-radius:10px;padding:8px;box-shadow:0 5px 0 var(--ink)}
+.card h2{font:700 17px Fraunces,Georgia,serif;margin:0 0 6px 2px}
+.pz{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 6px 2px}
+.pz span{font-size:12px;padding:1px 8px;border-radius:999px;border:1.5px solid var(--line);color:var(--muted)}
+.pz span.on{background:#f2b632;border-color:#f2b632;color:#17261e;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+.cell{min-height:64px;padding:3px 1px;border:1.5px solid var(--line);border-top-width:4px;border-radius:6px;background:transparent;color:var(--ink);font:700 clamp(10px,2.9vw,16px)/1.15 "DM Sans",system-ui,sans-serif;display:flex;align-items:center;justify-content:center;cursor:pointer;overflow-wrap:anywhere;hyphens:none}
+.cell.it{border-top-color:var(--green)}
+.cell.es{border-top-color:var(--red)}
+.cell.on{background:var(--on);color:var(--onink);border-color:var(--on)}
+.cell:focus-visible{outline:3px solid #f2b632;outline-offset:2px}
+.key{font-size:13px;color:var(--muted);margin:14px 2px 0}
+</style>
+</head>
+<body>
+<main>
+<h1>Tombola <span>IT/ES</span>: cartelle</h1>
+<p class="sub">Quando senti una parola, tocca la sua traduzione sulla tua cartella. Ambo, terno, quaterna, cinquina e tombola si accendono da soli.</p>
+<div class="pick"><label for="num">Quante cartelle?</label><button id="less" aria-label="Una cartella in meno">−</button><input id="num" type="number" inputmode="numeric" min="1" max="20" value="2"><button id="more" aria-label="Una cartella in più">+</button><button class="np" id="np">Nuova partita</button></div>
+<div class="cards" id="cards"></div>
+<p class="key">Bordo verde: parola italiana. Bordo rosso: parola spagnola.</p>
+</main>
+<script>
+(()=>{
+const P=[["quaderno","cuaderno"],["penna","bolígrafo"],["zaino","mochila"],["matita","lápiz"],["lavagna","pizarra"],["compiti","deberes"],["scuola","escuela"],["nonna","abuela"],["nonno","abuelo"],["zio","tío"],["sorella","hermana"],["fratello","hermano"],["cucina","cocina"],["camera","habitación"],["bagno","baño"],["giardino","jardín"],["finestra","ventana"],["porta","puerta"],["sedia","silla"],["tavolo","mesa"],["letto","cama"],["colazione","desayuno"],["pane","pan"],["latte","leche"],["mela","manzana"],["formaggio","queso"],["uovo","huevo"],["acqua","agua"],["riso","arroz"],["fragola","fresa"],["lunedì","lunes"],["martedì","martes"],["mercoledì","miércoles"],["giovedì","jueves"],["venerdì","viernes"],["sabato","sábado"],["domenica","domingo"],["rosso","rojo"],["azzurro","azul"],["giallo","amarillo"],["nero","negro"],["bianco","blanco"],["testa","cabeza"],["occhio","ojo"],["braccio","brazo"],["gamba","pierna"],["dente","diente"],["orecchio","oreja"],["pioggia","lluvia"],["neve","nieve"],["vento","viento"],["freddo","frío"],["scarpa","zapato"],["cappello","sombrero"],["camicia","camisa"],["maglietta","camiseta"],["cane","perro"],["gatto","gato"],["cavallo","caballo"],["pesce","pez"]];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const idx=P.map((_,i)=>i);
+$=document.querySelector.bind(document);
+const PZ=["Ambo","Terno","Quaterna","Cinquina","Tombola"];
+const MAX=20,box=$("#cards"),inp=$("#num");
+const card=c=>`<section class="card"><h2>Cartella ${c+1}</h2><div class="pz">${PZ.map(n=>`<span>${n}</span>`).join("")}</div><div class="grid">`+
+ shuffle(idx).slice(0,15).map((p,i)=>{const l=(i+c)%2;return `<button class="cell ${l?"es":"it"}" aria-pressed="false">${P[p][l]}</button>`}).join("")+
+ `</div></section>`;
+function setN(v){
+ v=Math.max(1,Math.min(MAX,Math.round(+v)||1));
+ while(box.children.length<v)box.insertAdjacentHTML("beforeend",card(box.children.length));
+ while(box.children.length>v)box.lastElementChild.remove();
+ inp.value=v;$("#less").disabled=v<=1;$("#more").disabled=v>=MAX;
+}
+$("#less").onclick=()=>setN(+inp.value-1);
+$("#more").onclick=()=>setN(+inp.value+1);
+inp.onchange=()=>setN(inp.value);
+$("#np").onclick=()=>{box.innerHTML="";setN(inp.value)};
+setN(2);
+$("#cards").addEventListener("click",e=>{
+ const b=e.target.closest(".cell");if(!b)return;
+ const on=!b.classList.contains("on");b.classList.toggle("on",on);b.setAttribute("aria-pressed",on);
+ const sec=b.closest(".card"),cs=[...sec.querySelectorAll(".cell")],tot=cs.filter(x=>x.classList.contains("on")).length;
+ let best=0;for(let r=0;r<3;r++)best=Math.max(best,cs.slice(r*5,r*5+5).filter(x=>x.classList.contains("on")).length);
+ sec.querySelectorAll(".pz span").forEach((s,i)=>s.classList.toggle("on",i<4?best>=i+2:tot===15));
+});
+})();
+</script>
+</body>
+</html>
