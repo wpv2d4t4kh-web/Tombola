@@ -4,12 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Tombola IT/ES: cartelle</title>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=DM+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Mountains+of+Christmas:wght@700&family=DM+Sans:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#e4eddf;--paper:#fbfaf4;--ink:#17261e;--muted:#5d6e63;--red:#d03a3a;--green:#1f6b4a;--line:#c9d7c4;--on:#1f6b4a;--onink:#fff;
  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12241b;--paper:#1c3126;--ink:#eef3e8;--muted:#9bb0a2;--red:#ef6a63;--green:#5cc08c;--line:#2f4a3b;--on:#5cc08c;--onink:#0f1f17;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#12241b;--paper:#1c3126;--ink:#eef3e8;--muted:#9bb0a2;--red:#ef6a63;--green:#5cc08c;--line:#2f4a3b;--on:#5cc08c;--onink:#0f1f17;color-scheme:dark}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *,*::before,*::after{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.45 "DM Sans",system-ui,sans-serif}
@@ -36,26 +34,53 @@ h1 span{color:var(--red)}
 .cell.on{background:var(--on);color:var(--onink);border-color:var(--on)}
 .cell:focus-visible{outline:3px solid #f2b632;outline-offset:2px}
 .key{font-size:13px;color:var(--muted);margin:14px 2px 0}
+
+:root{--bg:#0d3b2a;--paper:#fff8ea;--ink:#fff8ea;--muted:#d3e6d6;--red:#c62828;--green:#1b6e45;--gold:#ffcc4d;--line:#d9c9a3;--on:#b71c1c;color-scheme:dark}
+body{background:radial-gradient(circle at 50% 0,#1d6a49,#0d3b2a 45%,#071f17) fixed #0d3b2a}
+main{position:relative;z-index:1}
+h1{font-family:"Mountains of Christmas",Fraunces,cursive;font-weight:700;text-align:center;text-shadow:0 3px 0 #7d1515,0 0 18px #ffcc4d88}
+h1 span{color:var(--gold)}
+.sub{text-align:center}
+.board,.card{--ink:#17261e;color:#17261e;border:7px solid transparent;border-radius:16px;background:linear-gradient(#fff8ea,#fff8ea) padding-box,repeating-linear-gradient(45deg,#c62828 0 10px,#fff 10px 20px) border-box;box-shadow:0 0 0 3px #ffcc4d,0 10px 24px #0008}
+.board{margin:6px auto}
+.card h2{color:#a51d1d;text-align:center;font:700 24px "Mountains of Christmas",cursive}
+.card .pz span{color:#4c5c52}
+.pz span.on{color:#17261e}
+.pick input{color:#17261e}
+.cell.on{background:radial-gradient(circle at 32% 28%,#ff7b6b,#b71c1c 65%);border-color:#ffcc4d;color:#fff}
+.bc.on{background:radial-gradient(circle at 32% 28%,#fff1b8,#ffc533 70%)}
+.cell,.bc{border-radius:12px}
+.lights{display:flex;justify-content:space-between;padding:0 6px;border-top:2px solid #06140e;position:relative;z-index:1}
+.lights i{width:11px;height:17px;border-radius:50% 50% 50% 50%/40% 40% 60% 60%;background:var(--c);box-shadow:0 0 12px 3px var(--c);animation:tw 1.6s infinite alternate;animation-delay:var(--d)}
+@keyframes tw{to{opacity:.35;box-shadow:none}}
+.flake{position:fixed;top:-12px;border-radius:50%;background:#fff;pointer-events:none;animation:fall linear infinite;z-index:0}
+@keyframes fall{to{transform:translate(40px,110vh)}}
+.trees{display:flex;justify-content:center;align-items:flex-end;gap:14px;margin:6px 0}
+@media (prefers-reduced-motion:reduce){.flake{display:none}.lights i{animation:none}}
+.cell{flex-direction:column}
+.tr{display:block;font-weight:400;font-style:italic;font-size:.82em;opacity:.85}
 </style>
 </head>
 <body>
+<div class="lights" aria-hidden="true"><i style="--c:#ff4d4d;--d:-0.0s"></i><i style="--c:#ffd54d;--d:-0.5s"></i><i style="--c:#4dd2ff;--d:-1.0s"></i><i style="--c:#6dff8a;--d:-0.0s"></i><i style="--c:#ff4d4d;--d:-0.5s"></i><i style="--c:#ffd54d;--d:-1.0s"></i><i style="--c:#4dd2ff;--d:-0.0s"></i><i style="--c:#6dff8a;--d:-0.5s"></i><i style="--c:#ff4d4d;--d:-1.0s"></i><i style="--c:#ffd54d;--d:-0.0s"></i><i style="--c:#4dd2ff;--d:-0.5s"></i><i style="--c:#6dff8a;--d:-1.0s"></i><i style="--c:#ff4d4d;--d:-0.0s"></i><i style="--c:#ffd54d;--d:-0.5s"></i><i style="--c:#4dd2ff;--d:-1.0s"></i><i style="--c:#6dff8a;--d:-0.0s"></i></div>
 <main>
-<h1>Tombola <span>IT/ES</span>: cartelle</h1>
-<p class="sub">Quando senti una parola, tocca la sua traduzione sulla tua cartella. Ambo, terno, quaterna, cinquina e tombola si accendono da soli.</p>
+<div class="trees"><svg aria-hidden="true" width="37" height="46" viewBox="0 0 40 50"><path d="M20 6 31 20H26L35 31H29L38 43H2L11 31H5L14 20H9Z" fill="#2f9e62"/><path d="M17 43h6v6h-6z" fill="#8a5a2b"/><path d="m20 0 2 4h4l-3 3 1 5-4-3-4 3 1-5-3-3h4z" fill="#ffcc4d"/><g fill="#ff5a4f"><circle cx="17" cy="19" r="2"/><circle cx="25" cy="29" r="2"/><circle cx="13" cy="38" r="2"/><circle cx="29" cy="39" r="2"/></g></svg><svg aria-hidden="true" width="56" height="70" viewBox="0 0 40 50"><path d="M20 6 31 20H26L35 31H29L38 43H2L11 31H5L14 20H9Z" fill="#2f9e62"/><path d="M17 43h6v6h-6z" fill="#8a5a2b"/><path d="m20 0 2 4h4l-3 3 1 5-4-3-4 3 1-5-3-3h4z" fill="#ffcc4d"/><g fill="#ff5a4f"><circle cx="17" cy="19" r="2"/><circle cx="25" cy="29" r="2"/><circle cx="13" cy="38" r="2"/><circle cx="29" cy="39" r="2"/></g></svg><svg aria-hidden="true" width="37" height="46" viewBox="0 0 40 50"><path d="M20 6 31 20H26L35 31H29L38 43H2L11 31H5L14 20H9Z" fill="#2f9e62"/><path d="M17 43h6v6h-6z" fill="#8a5a2b"/><path d="m20 0 2 4h4l-3 3 1 5-4-3-4 3 1-5-3-3h4z" fill="#ffcc4d"/><g fill="#ff5a4f"><circle cx="17" cy="19" r="2"/><circle cx="25" cy="29" r="2"/><circle cx="13" cy="38" r="2"/><circle cx="29" cy="39" r="2"/></g></svg></div>
+<h1>Tombola di Natale <span>IT/ES</span>: cartelle</h1>
+<p class="sub">Quando senti una parola, toccala sulla tua cartella: sotto ogni parola c’è la traduzione. Ambo, terno, quaterna, cinquina e tombola si accendono da soli.</p>
 <div class="pick"><label for="num">Quante cartelle?</label><button id="less" aria-label="Una cartella in meno">−</button><input id="num" type="number" inputmode="numeric" min="1" max="20" value="2"><button id="more" aria-label="Una cartella in più">+</button><button class="np" id="np">Nuova partita</button></div>
 <div class="cards" id="cards"></div>
 <p class="key">Bordo verde: parola italiana. Bordo rosso: parola spagnola.</p>
 </main>
 <script>
 (()=>{
-const P=[["quaderno","cuaderno"],["penna","bolígrafo"],["zaino","mochila"],["matita","lápiz"],["lavagna","pizarra"],["compiti","deberes"],["scuola","escuela"],["nonna","abuela"],["nonno","abuelo"],["zio","tío"],["sorella","hermana"],["fratello","hermano"],["cucina","cocina"],["camera","habitación"],["bagno","baño"],["giardino","jardín"],["finestra","ventana"],["porta","puerta"],["sedia","silla"],["tavolo","mesa"],["letto","cama"],["colazione","desayuno"],["pane","pan"],["latte","leche"],["mela","manzana"],["formaggio","queso"],["uovo","huevo"],["acqua","agua"],["riso","arroz"],["fragola","fresa"],["lunedì","lunes"],["martedì","martes"],["mercoledì","miércoles"],["giovedì","jueves"],["venerdì","viernes"],["sabato","sábado"],["domenica","domingo"],["rosso","rojo"],["azzurro","azul"],["giallo","amarillo"],["nero","negro"],["bianco","blanco"],["testa","cabeza"],["occhio","ojo"],["braccio","brazo"],["gamba","pierna"],["dente","diente"],["orecchio","oreja"],["pioggia","lluvia"],["neve","nieve"],["vento","viento"],["freddo","frío"],["scarpa","zapato"],["cappello","sombrero"],["camicia","camisa"],["maglietta","camiseta"],["cane","perro"],["gatto","gato"],["cavallo","caballo"],["pesce","pez"]];
+const P=[["Natale","Navidad"],["Babbo Natale","Papá Noel"],["albero","árbol"],["stella","estrella"],["pacchetto","paquete"],["renna","reno"],["slitta","trineo"],["neve","nieve"],["pupazzo di neve","muñeco de nieve"],["presepe","belén"],["angelo","ángel"],["candela","vela"],["zucchero","azúcar"],["ghirlanda","guirnalda"],["pallina","bola"],["calza","calcetín"],["camino","chimenea"],["noce","nuez"],["Re Magi","Reyes Magos"],["miele","miel"],["pastore","pastor"],["pecora","oveja"],["asinello","burrito"],["bue","buey"],["mangiatoia","pesebre"],["panettone","panetón"],["mandorla","almendra"],["torrone","turrón"],["cioccolata","chocolate"],["biscotto","galleta"],["agrifoglio","acebo"],["vischio","muérdago"],["fiocco","lazo"],["luci","luces"],["puntale","punta del árbol"],["canto di Natale","villancico"],["letterina","cartita"],["sacco","saco"],["famiglia","familia"],["pace","paz"],["gioia","alegría"],["inverno","invierno"],["freddo","frío"],["sciarpa","bufanda"],["guanti","guantes"],["berretto","gorro"],["Vigilia","Nochebuena"],["Capodanno","Nochevieja"],["scopa","escoba"],["carbone","carbón"],["cenone","cena navideña"],["lenticchie","lentejas"],["spumante","cava"],["brindisi","brindis"],["pigna","piña"],["abete","abeto"],["fuoco","fuego"],["zampogna","gaita"],["tombola","bingo"],["dicembre","diciembre"],["paglia","paja"],["grotta","cueva"],["stalla","establo"],["Gesù Bambino","Niño Jesús"],["gregge","rebaño"],["cammello","camello"],["incenso","incienso"],["festa","fiesta"],["vacanze","vacaciones"],["auguri","felicidades"],["abbraccio","abrazo"],["bacio","beso"],["sorriso","sonrisa"],["ghiaccio","hielo"],["fiocco di neve","copo de nieve"],["montagna","montaña"],["pattini","patines"],["cappotto","abrigo"],["stivali","botas"],["coperta","manta"],["dolci","dulces"],["mandarino","mandarina"],["arancia","naranja"],["cannella","canela"],["fuochi d’artificio","fuegos artificiales"],["mezzanotte","medianoche"],["nastro","cinta"],["sogno","sueño"],["pettirosso","petirrojo"],["bosco","bosque"]];
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const idx=P.map((_,i)=>i);
 $=document.querySelector.bind(document);
 const PZ=["Ambo","Terno","Quaterna","Cinquina","Tombola"];
 const MAX=20,box=$("#cards"),inp=$("#num");
 const card=c=>`<section class="card"><h2>Cartella ${c+1}</h2><div class="pz">${PZ.map(n=>`<span>${n}</span>`).join("")}</div><div class="grid">`+
- shuffle(idx).slice(0,15).map((p,i)=>{const l=(i+c)%2;return `<button class="cell ${l?"es":"it"}" aria-pressed="false">${P[p][l]}</button>`}).join("")+
+ shuffle(idx).slice(0,15).map((p,i)=>{const l=(i+c)%2;return `<button class="cell ${l?"es":"it"}" aria-pressed="false"><span>${P[p][l]}</span><small class="tr">${P[p][1-l]}</small></button>`}).join("")+
  `</div></section>`;
 function setN(v){
  v=Math.max(1,Math.min(MAX,Math.round(+v)||1));
@@ -77,5 +102,6 @@ $("#cards").addEventListener("click",e=>{
 });
 })();
 </script>
+<script>for(let i=0;i<45;i++){const f=document.createElement("span"),s=3+Math.random()*5;f.className="flake";f.setAttribute("aria-hidden","true");f.style.cssText=`left:${Math.random()*100}%;width:${s}px;height:${s}px;opacity:${.4+Math.random()*.5};animation-duration:${7+Math.random()*9}s;animation-delay:-${Math.random()*16}s`;document.body.appendChild(f)}</script>
 </body>
 </html>
